@@ -26,7 +26,7 @@ The internship consists of six practical tasks:
 | 02 | Basic Dashboard Creation | Completed |
 | 03 | DAX Calculations Practice | Completed |
 | 04 | Sales/Business Performance Report | In Progress |
-| 05 | Interactive Dashboard with Drill-Through | Pending |
+| 05 | Interactive Dashboard with Drill-Through | Completed |
 | 06 | Mini Project – End-to-End BI Report | Pending |
 
 ## Repository Structure
@@ -56,7 +56,18 @@ CodeOrbit-PowerBI-Internship/
 │   └── README.md
 │
 ├── Task_04_Business_Performance/
+│   ├── Dataset/
+│   ├── PowerBI_File/
+│   ├── Documentation/
+│   ├── Screenshots/
+│   └── README.md
+│
 ├── Task_05_Drill_Through_Dashboard/
+│   ├── Dataset/
+│   ├── PowerBI_File/
+│   ├── Screenshots/
+│   └── README.md
+│
 ├── Task_06_Mini_Project/
 │
 └── README.md
@@ -102,6 +113,78 @@ It contains sales-related information such as orders, customers, products, regio
   - Sales Growth (YoY)
 - Practised DAX aggregation, filter context, and time-intelligence functions.
 - Prepared supporting documentation explaining the DAX calculations.
+
+### Task 04 – Sales/Business Performance Report
+
+**Status: In Progress**
+
+This task focuses on developing a business performance report using Power BI and the Sample Superstore dataset.
+
+The planned work includes:
+
+- Preparing and transforming the business dataset.
+- Analysing overall sales and business performance.
+- Creating trend analysis visualizations.
+- Identifying top-performing products and business segments.
+- Analysing regional and category-wise performance.
+- Developing appropriate visualizations to communicate business insights.
+- Preparing the Power BI report and a short findings summary.
+
+### Task 05 – Interactive Dashboard with Drill-Through
+
+**Status: Completed**
+
+Developed an interactive Power BI dashboard using the Sample Superstore dataset.
+
+**Data Import and Preparation**
+
+- Imported Orders, People, and Returns tables.
+- Used Power Query Editor for data cleaning and transformation.
+- Corrected column headers and data types.
+- Established relationships between Orders, People, Returns, and Date tables.
+
+**DAX Calculations**
+
+Created the following DAX measures:
+
+- Total Sales
+- Total Profit
+- Total Orders
+- Profit Margin
+- Average Order Value
+- Previous Year Sales
+- Sales Growth (YoY)
+
+**Dashboard Visualizations**
+
+- KPI cards displaying key business metrics.
+- Year-wise sales analysis.
+- Sales growth (YoY) analysis.
+- Profit analysis by category.
+- Sales analysis by region.
+- Interactive slicers for filtering dashboard data.
+
+**Drill-Through Functionality**
+
+- Created a separate Product Details report page.
+- Configured product-level drill-through using Product Name.
+- Enabled navigation from the main dashboard to the Product Details page.
+- Added a Back button to return to the main dashboard.
+- Verified drill-through navigation between the two report pages.
+
+**Deliverables**
+
+- Power BI report (`.pbix`).
+- Main Dashboard screenshot.
+- Product Details screenshot.
+- Model Relationships screenshot.
+- Task-specific README documentation.
+
+### Task 06 – Mini Project: End-to-End BI Report
+
+**Status: Pending**
+
+This task will focus on developing an end-to-end Business Intelligence report by applying the Power BI skills acquired throughout the internship.
 
 ## Learning Objectives
 
