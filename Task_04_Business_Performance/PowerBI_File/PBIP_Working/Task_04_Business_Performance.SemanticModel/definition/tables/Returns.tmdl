@@ -1,0 +1,27 @@
+table Returns
+	lineageTag: e53e2d0a-f820-524e-ac56-6698e7ad7307
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 0fd54d8d-a177-5427-b48c-e79ed71752cf
+		summarizeBy: none
+		sourceColumn: "Order ID"
+
+	column Returned
+		dataType: string
+		lineageTag: 00011b52-be4f-59df-a049-277785fd3782
+		summarizeBy: none
+		sourceColumn: Returned
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\goury\OneDrive\Desktop\CodeOrbit-PowerBI-Internship\Task_04_Business_Performance\Dataset\sample_-_superstore.xls"), null, true),
+				    Returns_Sheet = Source{[Item="Returns",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Returns_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order ID", type text}, {"Returned", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type", {{"Order ID", Text.Trim, type text}, {"Returned", Text.Trim, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Trimmed Text", {"Order ID"})
+				in
+				    #"Removed Duplicates"

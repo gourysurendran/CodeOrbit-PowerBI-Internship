@@ -1,0 +1,270 @@
+table Orders
+	lineageTag: b327dd29-76b2-5520-8148-d0e0aacab31c
+
+	measure 'Total Sales' = SUM(Orders[Sales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d5afae2b-d27e-507f-904b-c7c27eba2cf7
+
+	measure 'Total Profit' = SUM(Orders[Profit])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0119ccdc-1811-5f64-8151-f2147e11da8f
+
+	measure 'Total Orders' = DISTINCTCOUNT(Orders[Order ID])
+		formatString: #,0
+		lineageTag: 48bbf63c-7c2f-5a54-bf0d-480c9316bf89
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Sales], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2547b5d6-b940-56ef-b800-87b20f4e7132
+
+	measure 'Average Order Value' = DIVIDE([Total Sales], [Total Orders], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9ad46d0e-f80c-5029-854e-cf8a616f40d9
+
+	measure 'Total Quantity Sold' = SUM(Orders[Quantity])
+		formatString: #,0
+		lineageTag: 8bdff3b7-1135-50a2-ab97-5d44d61948c4
+
+	measure 'Previous Year Sales' =
+			CALCULATE(
+			    [Total Sales],
+			    SAMEPERIODLASTYEAR('Date'[Date])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9a6e4cc6-65a4-54a1-9559-5ee6d5d66103
+
+	measure 'Sales Growth (YoY)' =
+			VAR LatestYear = MAX('Date'[Year])
+			VAR CurrentSales =
+			    IF(
+			        HASONEVALUE('Date'[Year]),
+			        [Total Sales],
+			        CALCULATE([Total Sales], 'Date'[Year] = LatestYear)
+			    )
+			VAR PriorSales =
+			    IF(
+			        HASONEVALUE('Date'[Year]),
+			        [Previous Year Sales],
+			        CALCULATE([Previous Year Sales], 'Date'[Year] = LatestYear)
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(PriorSales) && PriorSales <> 0,
+			    DIVIDE(CurrentSales - PriorSales, PriorSales)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ace03020-9f85-5250-9692-fefa2fd43b61
+
+	measure 'Previous Month Sales' =
+			CALCULATE(
+			    [Total Sales],
+			    PREVIOUSMONTH('Date'[Date])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: af799e8f-5ddd-523e-8dae-3e2f92c0fdb6
+
+	measure 'Sales Growth (MoM)' =
+			VAR LatestYM = MAX('Date'[YearMonthSort])
+			VAR CurrentSales =
+			    IF(
+			        HASONEVALUE('Date'[Year-Month]),
+			        [Total Sales],
+			        CALCULATE([Total Sales], 'Date'[YearMonthSort] = LatestYM)
+			    )
+			VAR PriorSales =
+			    IF(
+			        HASONEVALUE('Date'[Year-Month]),
+			        [Previous Month Sales],
+			        CALCULATE([Previous Month Sales], 'Date'[YearMonthSort] = LatestYM)
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(PriorSales) && PriorSales <> 0,
+			    DIVIDE(CurrentSales - PriorSales, PriorSales)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bec65143-d10d-5d42-ba36-0c17d0af11d4
+
+	measure 'Average Discount' = AVERAGE(Orders[Discount])
+		formatString: 0.00%
+		lineageTag: 45b49e57-3cf1-5639-958a-3adef9288115
+
+	measure 'Previous Year Profit' =
+			CALCULATE(
+			    [Total Profit],
+			    SAMEPERIODLASTYEAR('Date'[Date])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d52be02c-a2e4-5c99-8a3c-56ebb07bd005
+
+	measure 'Profit Growth (YoY)' =
+			VAR LatestYear = MAX('Date'[Year])
+			VAR CurrentProfit =
+			    IF(
+			        HASONEVALUE('Date'[Year]),
+			        [Total Profit],
+			        CALCULATE([Total Profit], 'Date'[Year] = LatestYear)
+			    )
+			VAR PriorProfit =
+			    IF(
+			        HASONEVALUE('Date'[Year]),
+			        [Previous Year Profit],
+			        CALCULATE([Previous Year Profit], 'Date'[Year] = LatestYear)
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(PriorProfit) && PriorProfit <> 0,
+			    DIVIDE(CurrentProfit - PriorProfit, ABS(PriorProfit))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e9574ea1-fc7e-55c6-8d6c-c55d74a80cd9
+
+	measure 'Returned Orders' = CALCULATE([Total Orders], Returns[Returned] = "Yes")
+		formatString: #,0
+		lineageTag: 1db9ae18-bea3-5570-aa90-655779911915
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: d5688afa-de6d-51c3-815d-720dadcb62ad
+		summarizeBy: none
+		sourceColumn: "Row ID"
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 4c5488c9-7a07-587d-903d-462b5a4744ee
+		summarizeBy: none
+		sourceColumn: "Order ID"
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 576f023f-08d5-51d3-b301-2ef79346dd20
+		summarizeBy: none
+		sourceColumn: "Order Date"
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8e02397e-ac88-5ba9-b46f-1d2c5466ba36
+		summarizeBy: none
+		sourceColumn: "Ship Date"
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: aa2ebf9b-29fa-5fb1-bda6-09bc07bd6204
+		summarizeBy: none
+		sourceColumn: "Ship Mode"
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 36493557-92f6-50c2-b9c6-b60316e1418c
+		summarizeBy: none
+		sourceColumn: "Customer ID"
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: d9940130-b300-5f0a-9434-b12fcffbfa3b
+		summarizeBy: none
+		sourceColumn: "Customer Name"
+
+	column Segment
+		dataType: string
+		lineageTag: e508a09b-ebe3-5f85-9574-698d8d671d2d
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column 'Country/Region'
+		dataType: string
+		lineageTag: 59cc84ef-4084-5d1c-8b69-1e0a37e166ad
+		summarizeBy: none
+		sourceColumn: "Country/Region"
+
+	column City
+		dataType: string
+		lineageTag: a48a194b-d138-529f-a583-ee94768e22a9
+		summarizeBy: none
+		sourceColumn: City
+
+	column 'State/Province'
+		dataType: string
+		lineageTag: f24fa146-dd1a-55f2-b6ee-b40d0259d673
+		summarizeBy: none
+		sourceColumn: "State/Province"
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: c90ee712-94ca-5294-ac7e-c7448b3f74bf
+		summarizeBy: none
+		sourceColumn: "Postal Code"
+
+	column Region
+		dataType: string
+		lineageTag: b5096bb9-bc00-505c-9462-a25f6fe97faa
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 31ec5d4f-cd70-5bc8-938b-2acc8f2759ca
+		summarizeBy: none
+		sourceColumn: "Product ID"
+
+	column Category
+		dataType: string
+		lineageTag: 864c9cfb-5208-5b6a-9955-40f29f602ebf
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Sub-Category'
+		dataType: string
+		lineageTag: 53d68d3c-ab56-5d98-9f7f-616db1222ef1
+		summarizeBy: none
+		sourceColumn: "Sub-Category"
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 5d344c3c-e3e8-5a97-b2e2-42d097bedcda
+		summarizeBy: none
+		sourceColumn: "Product Name"
+
+	column Sales
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f5f14630-4616-5f0b-851f-96d63688e492
+		summarizeBy: sum
+		sourceColumn: Sales
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 830ec5ae-7720-53fe-ba73-d18db457d8a9
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column Discount
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bf9d690d-9446-5193-94a5-03c9e573d00d
+		summarizeBy: none
+		sourceColumn: Discount
+
+	column Profit
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 037dfe5a-a3cc-5df8-8483-45ef6b3167d5
+		summarizeBy: sum
+		sourceColumn: Profit
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\goury\OneDrive\Desktop\CodeOrbit-PowerBI-Internship\Task_04_Business_Performance\Dataset\sample_-_superstore.xls"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State/Province", type text}, {"Postal Code", type text}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Order ID] <> null and [Order ID] <> ""),
+				    #"Trimmed Text" = Table.TransformColumns(#"Filtered Rows", {{"Order ID", Text.Trim, type text}, {"Ship Mode", Text.Trim, type text}, {"Customer ID", Text.Trim, type text}, {"Customer Name", Text.Trim, type text}, {"Segment", Text.Trim, type text}, {"Country/Region", Text.Trim, type text}, {"City", Text.Trim, type text}, {"State/Province", Text.Trim, type text}, {"Postal Code", Text.Trim, type text}, {"Region", Text.Trim, type text}, {"Product ID", Text.Trim, type text}, {"Category", Text.Trim, type text}, {"Sub-Category", Text.Trim, type text}, {"Product Name", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"

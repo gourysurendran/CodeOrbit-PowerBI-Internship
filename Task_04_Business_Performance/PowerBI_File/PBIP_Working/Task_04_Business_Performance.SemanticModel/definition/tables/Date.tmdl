@@ -1,0 +1,102 @@
+table Date
+	lineageTag: ee9f3941-5f61-5b74-abcb-91a89f75f681
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 347df254-3dcd-570f-be3b-20dbcdfb8291
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 02b65499-af85-578e-8f1a-2c01abf2bba0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90114dff-4ab3-5efe-87cf-9be3427db529
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter Number]
+
+	column Quarter
+		dataType: string
+		lineageTag: 47dd0958-db9d-55f2-9906-0c87cd6efa37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+		sortByColumn: 'Quarter Number'
+
+	column 'Year-Quarter'
+		dataType: string
+		lineageTag: 8dd537af-7fea-5142-a616-f47976fca73c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Quarter]
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: aaf16f91-219e-5753-bced-3bf2b030b75a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: ce58bc9b-eca7-5134-b224-febbbe835b33
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+	column 'Month Short'
+		dataType: string
+		lineageTag: 619c1df9-c016-5b48-b32f-b85edf4ed07c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+		sortByColumn: 'Month Number'
+
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: dc06cdfe-5881-508b-bc50-398502545d4e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+	column 'Year-Month'
+		dataType: string
+		lineageTag: a23740c2-a043-537a-ae23-6ed5b1cba6f9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month]
+		sortByColumn: YearMonthSort
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(
+				        DATE(YEAR(MIN(Orders[Order Date])), 1, 1),
+				        DATE(YEAR(MAX(Orders[Order Date])), 12, 31)
+				    ),
+				    "Year", YEAR([Date]),
+				    "Quarter Number", QUARTER([Date]),
+				    "Quarter", "Q" & FORMAT([Date], "Q"),
+				    "Year-Quarter", FORMAT([Date], "yyyy") & "-Q" & FORMAT([Date], "Q"),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Month Short", FORMAT([Date], "MMM"),
+				    "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Year-Month", FORMAT([Date], "yyyy-MM")
+				)
