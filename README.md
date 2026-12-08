@@ -2,11 +2,11 @@
 
 **Power BI Internship Projects and Data Analytics Reports – CodeOrbit Tech**
 
-A collection of Power BI projects, dashboards, and data analysis tasks completed as part of the **CodeOrbit Tech – 2 Month Power BI Internship**.
+A collection of Power BI projects, interactive dashboards, and data analysis tasks completed as part of the **CodeOrbit Tech – 2 Month Power BI Internship**.
 
 ## About the Internship
 
-This internship focuses on developing practical skills in Microsoft Power BI, data cleaning, data visualization, business intelligence, DAX calculations, and report development through hands-on tasks.
+This internship focuses on developing practical skills in Microsoft Power BI, data cleaning, data visualization, business intelligence, DAX calculations, data modelling, and report development through hands-on projects.
 
 ## Tools & Technologies
 
@@ -15,6 +15,8 @@ This internship focuses on developing practical skills in Microsoft Power BI, da
 - DAX (Data Analysis Expressions)
 - Microsoft Excel
 - GitHub
+- Power BI Project (PBIP)
+- Power BI Report Builder concepts and interactive reporting features
 
 ## Internship Tasks
 
@@ -27,7 +29,7 @@ The internship consists of six practical tasks:
 | 03 | DAX Calculations Practice | Completed |
 | 04 | Sales/Business Performance Report | In Progress |
 | 05 | Interactive Dashboard with Drill-Through | Completed |
-| 06 | Mini Project – End-to-End BI Report | Pending |
+| 06 | SkyMetrics – Airline Operations & Performance Analytics | Completed |
 
 ## Repository Structure
 
@@ -68,18 +70,45 @@ CodeOrbit-PowerBI-Internship/
 │   ├── Screenshots/
 │   └── README.md
 │
-├── Task_06_Mini_Project/
+├── Task_06_Airline_Analytics/
+│   ├── Dataset/
+│   │   └── airlines.csv
+│   ├── PowerBI_File/
+│   │   ├── SkyMetrics.pbip
+│   │   ├── SkyMetrics.SemanticModel/
+│   │   └── SkyMetrics.Report/
+│   ├── Documentation/
+│   │   ├── SkyMetrics_Project_Report.docx
+│   │   ├── SkyMetrics_DAX_Explanation.docx
+│   │   ├── SkyMetrics_Business_Insights.docx
+│   │   └── SkyMetrics_Data_Dictionary.docx
+│   ├── Screenshots/
+│   └── README.md
 │
 └── README.md
 ```
 
 ## Dataset
 
-**Sample Superstore Dataset**
+### Sample Superstore Dataset
 
-The Sample Superstore dataset is used for Power BI practice and sales analysis.
+Used in Tasks 01–05 for data cleaning, sales analysis, DAX calculations, dashboard creation, and interactive reporting.
 
-It contains sales-related information such as orders, customers, products, regions, quantities, discounts, and profits.
+The dataset contains sales-related information such as orders, customers, products, regions, quantities, discounts, and profits.
+
+### CORGIS Airlines Dataset
+
+Used in Task 06 for airline operations and performance analytics.
+
+The dataset contains 4,408 records and 24 columns covering airline operations across 29 US airports and 28 carriers, from June 2003 to January 2016.
+
+It includes information about:
+- Flight volumes
+- On-time flights
+- Delayed flights
+- Cancelled flights
+- Diverted flights
+- Delay causes and delay minutes
 
 ## Completed Work
 
@@ -128,7 +157,7 @@ The planned work includes:
 - Identifying top-performing products and business segments.
 - Analysing regional and category-wise performance.
 - Developing appropriate visualizations to communicate business insights.
-- Preparing the Power BI report and a short findings summary.
+- Preparing the Power BI report and a findings summary.
 
 ### Task 05 – Interactive Dashboard with Drill-Through
 
@@ -180,11 +209,80 @@ Created the following DAX measures:
 - Model Relationships screenshot.
 - Task-specific README documentation.
 
-### Task 06 – Mini Project: End-to-End BI Report
+### Task 06 – Mini Project: SkyMetrics
 
-**Status: Pending**
+**Project Title: SkyMetrics – Airline Operations & Performance Analytics**
 
-This task will focus on developing an end-to-end Business Intelligence report by applying the Power BI skills acquired throughout the internship.
+**Status: Completed**
+
+SkyMetrics is an end-to-end Business Intelligence project developed using Microsoft Power BI. It focuses on analysing airline operational performance, flight delays, airline efficiency, airport activity, and delay causes.
+
+**Dataset Preparation**
+
+- Used the CORGIS Airlines dataset.
+- Imported 4,408 records containing 24 columns.
+- Analysed airline operations across 29 US airports and 28 carriers.
+- Cleaned and transformed the dataset using Power Query.
+- Corrected inconsistent month labels.
+- Handled invalid negative security-delay values.
+- Created a structured data model for analysis.
+
+**Data Modelling**
+
+Developed a semantic model containing:
+
+- Fact_Flight_Operations
+- Dim_Airport
+- Dim_Date
+- Dim_Airline
+- Bridge_Airport_Carrier
+- _Measures
+
+The model includes relationships, a dedicated Date table, and organised DAX measure display folders.
+
+**DAX Calculations**
+
+- Developed 59 DAX measures.
+- Organised measures into eight display folders.
+- Created calculations to analyse flight operations, delays, cancellations, diversions, airline performance, and airport performance.
+
+**Dashboard Pages**
+
+The Power BI report contains five main dashboard pages:
+
+1. **Executive Overview** – Overall airline operational performance and key metrics.
+2. **Flight Delay Analysis** – Analysis of flight delays and operational trends.
+3. **Airline Performance** – Comparison of airline operational performance.
+4. **Airport Analysis** – Airport-level flight activity and performance.
+5. **Delay Cause & Insights** – Analysis of different causes of flight delays.
+
+**Advanced Power BI Features**
+
+- Airport Deep Dive drill-through page.
+- Operations Tooltip page.
+- Interactive page navigation.
+- Drill-down hierarchies.
+- Custom report theme.
+- Interactive visualizations and filtering.
+- Structured semantic model.
+
+**Documentation**
+
+Prepared supporting project documentation:
+
+- SkyMetrics Project Report.
+- DAX Explanation.
+- Business Insights.
+- Data Dictionary.
+
+**Deliverables**
+
+- Power BI Project file (`.pbip`).
+- Semantic Model.
+- Power BI Report.
+- Airline dataset.
+- Project documentation.
+- Dashboard screenshots.
 
 ## Learning Objectives
 
@@ -195,8 +293,10 @@ This task will focus on developing an end-to-end Business Intelligence report by
 - Developing DAX measures.
 - Working with Date tables and relationships.
 - Applying time-intelligence calculations.
-- Analyzing business performance and trends.
+- Building structured data models.
+- Analysing business performance and trends.
 - Building multi-page reports with drill-through functionality.
+- Developing end-to-end Business Intelligence solutions.
 
 ## Internship Details
 
@@ -206,4 +306,4 @@ This task will focus on developing an end-to-end Business Intelligence report by
 
 ---
 
-*This repository documents my learning journey, practical projects, and skills developed during the CodeOrbit Tech Power BI Internship.*
+*This repository documents my learning journey, practical projects, dashboards, and skills developed during the CodeOrbit Tech Power BI Internship.*
