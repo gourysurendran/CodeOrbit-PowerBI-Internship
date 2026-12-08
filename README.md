@@ -2,11 +2,11 @@
 
 **Power BI Internship Projects and Data Analytics Reports – CodeOrbit Tech**
 
-A collection of Power BI projects, interactive dashboards, and data analysis tasks completed as part of the **CodeOrbit Tech – 2 Month Power BI Internship**.
+A collection of six Power BI projects, interactive dashboards, and data analysis tasks completed as part of the **CodeOrbit Tech – 2 Month Power BI Internship**.
 
 ## About the Internship
 
-This internship focuses on developing practical skills in Microsoft Power BI, data cleaning, data visualization, business intelligence, DAX calculations, data modelling, and report development through hands-on projects.
+This internship focused on developing practical skills in Microsoft Power BI, data cleaning, data visualization, business intelligence, DAX calculations, data modelling, and report development through hands-on projects.
 
 ## Tools & Technologies
 
@@ -16,18 +16,18 @@ This internship focuses on developing practical skills in Microsoft Power BI, da
 - Microsoft Excel
 - GitHub
 - Power BI Project (PBIP)
-- Power BI Report Builder concepts and interactive reporting features
+- Power BI Report (PBIX)
 
 ## Internship Tasks
 
-The internship consists of six practical tasks:
+All six internship tasks have been completed.
 
 | Task | Project | Status |
 |---|---|---|
 | 01 | Data Import & Cleaning in Power BI | Completed |
 | 02 | Basic Dashboard Creation | Completed |
 | 03 | DAX Calculations Practice | Completed |
-| 04 | Sales/Business Performance Report | In Progress |
+| 04 | Sales/Business Performance Report | Completed |
 | 05 | Interactive Dashboard with Drill-Through | Completed |
 | 06 | SkyMetrics – Airline Operations & Performance Analytics | Completed |
 
@@ -88,7 +88,7 @@ CodeOrbit-PowerBI-Internship/
 └── README.md
 ```
 
-## Dataset
+## Datasets
 
 ### Sample Superstore Dataset
 
@@ -103,6 +103,7 @@ Used in Task 06 for airline operations and performance analytics.
 The dataset contains 4,408 records and 24 columns covering airline operations across 29 US airports and 28 carriers, from June 2003 to January 2016.
 
 It includes information about:
+
 - Flight volumes
 - On-time flights
 - Delayed flights
@@ -110,9 +111,11 @@ It includes information about:
 - Diverted flights
 - Delay causes and delay minutes
 
-## Completed Work
+## Completed Projects
 
 ### Task 01 – Data Import & Cleaning
+
+**Status: Completed**
 
 - Imported the Sample Superstore dataset into Power BI.
 - Used Power Query Editor to inspect the dataset.
@@ -122,13 +125,18 @@ It includes information about:
 
 ### Task 02 – Basic Dashboard Creation
 
-- Created a Superstore Sales Performance Dashboard.
+**Status: Completed**
+
+Created a Superstore Sales Performance Dashboard.
+
 - Added KPI cards for Total Sales and Total Profit.
 - Created visualizations for category, region, segment, month, and ship mode.
 - Identified the Top 5 Best-Selling Products.
 - Added Region and Category slicers for interactive filtering.
 
 ### Task 03 – DAX Calculations Practice
+
+**Status: Completed**
 
 - Created a dedicated Date table covering 2023–2026.
 - Established a relationship between the Date table and Orders table.
@@ -145,19 +153,37 @@ It includes information about:
 
 ### Task 04 – Sales/Business Performance Report
 
-**Status: In Progress**
+**Status: Completed**
 
-This task focuses on developing a business performance report using Power BI and the Sample Superstore dataset.
+Developed a multi-page business performance report using Power BI and the Sample Superstore dataset.
 
-The planned work includes:
+**Data Preparation**
 
-- Preparing and transforming the business dataset.
-- Analysing overall sales and business performance.
-- Creating trend analysis visualizations.
-- Identifying top-performing products and business segments.
-- Analysing regional and category-wise performance.
-- Developing appropriate visualizations to communicate business insights.
-- Preparing the Power BI report and a findings summary.
+- Imported the Orders, People, and Returns datasets.
+- Used Power Query Editor for data cleaning and transformation.
+- Corrected source navigation issues and resolved Power BI refresh errors.
+- Preserved the existing transformations and data model.
+
+**DAX Calculations**
+
+- Developed 14 DAX measures for business performance analysis.
+
+**Dashboard Pages**
+
+Created four report pages:
+
+1. **Executive Overview** – Overall business performance and key metrics.
+2. **Sales Trend Analysis** – Sales trends and business performance over time.
+3. **Product & Category Performance** – Product and category-level analysis.
+4. **Regional Performance** – Comparison of business performance across regions.
+
+**Deliverables**
+
+- Power BI business performance report.
+- Four dashboard pages.
+- DAX calculations.
+- Supporting project documentation.
+- Dashboard screenshots.
 
 ### Task 05 – Interactive Dashboard with Drill-Through
 
@@ -278,13 +304,13 @@ Prepared supporting project documentation:
 **Deliverables**
 
 - Power BI Project file (`.pbip`).
+- Power BI Report (`.pbix`).
 - Semantic Model.
-- Power BI Report.
 - Airline dataset.
 - Project documentation.
 - Dashboard screenshots.
 
-## Learning Objectives
+## Skills Developed
 
 - Importing datasets into Power BI.
 - Cleaning and transforming data using Power Query.
@@ -302,7 +328,8 @@ Prepared supporting project documentation:
 
 **Organization:** CodeOrbit Tech  
 **Internship Track:** Power BI  
-**Duration:** 2 Months
+**Duration:** 2 Months  
+**Tasks Completed:** 6/6
 
 ---
 
